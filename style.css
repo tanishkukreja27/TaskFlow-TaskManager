@@ -1,0 +1,488 @@
+
+:root {
+  --primary:      #4f46e5;   /* Indigo – brand primary */
+  --primary-dark: #3730a3;
+  --primary-light:#ede9fe;
+  --success:      #10b981;
+  --warning:      #f59e0b;
+  --danger:       #ef4444;
+  --bg:           #f8f7ff;   /* Very light purple-tinted white */
+  --surface:      #ffffff;
+  --border:       #e5e7eb;
+  --text-main:    #1f2937;
+  --text-muted:   #6b7280;
+  --shadow-sm:    0 1px 3px rgba(0,0,0,.08);
+  --shadow-md:    0 4px 16px rgba(79,70,229,.12);
+  --shadow-lg:    0 8px 32px rgba(79,70,229,.18);
+  --radius:       14px;
+  --radius-sm:    8px;
+  --transition:   0.25s ease;
+  --font:         'Inter', system-ui, -apple-system, sans-serif;
+}
+
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font);
+  background-color: var(--bg);
+  color: var(--text-main);
+  min-height: 100vh;
+  line-height: 1.6;
+}
+
+/* Smooth scrolling for anchor links */
+html {
+  scroll-behavior: smooth;
+}
+
+
+#mainNav {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+  padding: 0.75rem 0;
+  transition: background var(--transition);
+}
+
+/* Brand logo icon */
+.brand-icon {
+  font-size: 1.6rem;
+  color: var(--primary);
+}
+
+/* Brand name text */
+.brand-name {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--text-main);
+  letter-spacing: -0.5px;
+}
+
+/* Accent color part of brand */
+.brand-accent {
+  color: var(--primary);
+}
+
+/* Nav links */
+.navbar-nav .nav-link {
+  font-weight: 500;
+  color: var(--text-muted);
+  transition: color var(--transition);
+}
+
+.navbar-nav .nav-link:hover,
+.navbar-nav .nav-link.active {
+  color: var(--primary);
+}
+
+
+.quote-banner {
+  background: linear-gradient(135deg, var(--primary) 0%, #7c3aed 100%);
+  padding: 1.25rem 0;
+  animation: slideDown 0.4s ease;
+}
+
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.quote-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  color: white;
+  gap: 0.4rem;
+}
+
+.quote-icon {
+  font-size: 2rem;
+  opacity: 0.5;
+  line-height: 1;
+}
+
+.quote-text {
+  font-size: 1.05rem;
+  font-style: italic;
+  font-weight: 400;
+  max-width: 700px;
+  margin: 0;
+}
+
+.quote-author {
+  font-weight: 600;
+  font-size: 0.9rem;
+  opacity: 0.85;
+}
+
+/* Close button for the quote banner */
+.btn-close-quote {
+  position: absolute;
+  top: 0;
+  right: 0;
+  background: none;
+  border: none;
+  color: white;
+  font-size: 1.1rem;
+  cursor: pointer;
+  opacity: 0.7;
+  transition: opacity var(--transition);
+  padding: 0.25rem;
+}
+
+.btn-close-quote:hover {
+  opacity: 1;
+}
+
+
+.stat-card {
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 1.5rem 1rem;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--border);
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.stat-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+}
+
+.stat-icon {
+  font-size: 1.8rem;
+  margin-bottom: 0.4rem;
+  display: block;
+}
+
+.stat-value {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--text-main);
+  line-height: 1;
+  transition: color 0.3s;
+}
+
+.stat-label {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-top: 0.2rem;
+}
+
+
+.form-card {
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 2rem 1.75rem;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--border);
+
+  /* Stick to top when scrolling on large screens */
+  position: sticky;
+  top: 80px;
+}
+
+.form-title {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--primary);
+  margin-bottom: 1.5rem;
+}
+
+/* Style Bootstrap form controls */
+.form-control, .form-select {
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--border);
+  font-size: 0.9rem;
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.form-control:focus, .form-select:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15);
+}
+
+/* Character counter below textarea */
+.char-counter {
+  text-align: right;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+/* Primary button override */
+.btn-primary {
+  background: var(--primary);
+  border-color: var(--primary);
+  font-weight: 600;
+  border-radius: var(--radius-sm);
+  transition: background var(--transition), transform var(--transition);
+}
+
+.btn-primary:hover {
+  background: var(--primary-dark);
+  border-color: var(--primary-dark);
+  transform: translateY(-1px);
+}
+
+
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.search-input {
+  flex: 1 1 200px;     /* Grows to fill available space */
+  min-width: 150px;
+}
+
+.filter-select {
+  flex: 0 1 160px;      /* Fixed width, shrinkable */
+  min-width: 120px;
+}
+
+
+.task-count-label {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  font-weight: 500;
+  margin-bottom: 1rem;
+}
+
+
+.task-card {
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 1.25rem 1.5rem;
+  margin-bottom: 1rem;
+  border: 1.5px solid var(--border);
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  transition: transform var(--transition), box-shadow var(--transition), opacity var(--transition);
+  animation: fadeInUp 0.3s ease;
+}
+
+/* Fade-in animation when a card appears */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.task-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+}
+
+/* Left-border colour by priority */
+.task-card.priority-high   { border-left: 4px solid var(--danger); }
+.task-card.priority-medium { border-left: 4px solid var(--warning); }
+.task-card.priority-low    { border-left: 4px solid var(--success); }
+
+/* Completed task styling — visually de-emphasis */
+.task-card.completed {
+  opacity: 0.65;
+  background: #f9fafb;
+}
+
+.task-card.completed .task-title {
+  text-decoration: line-through;
+  color: var(--text-muted);
+}
+
+/* Checkbox (custom styled) */
+.task-checkbox {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  cursor: pointer;
+  accent-color: var(--primary);
+  margin-top: 3px;
+}
+
+/* Task info block */
+.task-info {
+  flex: 1;
+  min-width: 0;          /* Prevents overflow */
+}
+
+.task-title {
+  font-size: 1rem;
+  font-weight: 600;
+  margin: 0 0 0.3rem;
+  color: var(--text-main);
+  word-break: break-word;
+  transition: color var(--transition);
+}
+
+.task-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  align-items: center;
+}
+
+/* Individual badge-like tags */
+.task-badge {
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 20px;
+  letter-spacing: 0.03em;
+}
+
+.badge-priority-high   { background: #fee2e2; color: var(--danger); }
+.badge-priority-medium { background: #fef3c7; color: #b45309; }
+.badge-priority-low    { background: #d1fae5; color: #065f46; }
+.badge-category        { background: var(--primary-light); color: var(--primary); }
+.badge-due             { background: #e0e7ff; color: #3730a3; }
+.badge-due.overdue     { background: #fee2e2; color: var(--danger); }
+.badge-reminder        { background: #fce7f3; color: #9d174d; }
+
+/* Task action buttons area */
+.task-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  flex-shrink: 0;
+}
+
+/* Small icon-only action buttons */
+.btn-task-action {
+  background: none;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 0.3rem 0.55rem;
+  cursor: pointer;
+  font-size: 0.85rem;
+  transition: all var(--transition);
+  color: var(--text-muted);
+  line-height: 1;
+}
+
+.btn-task-action:hover {
+  transform: scale(1.1);
+}
+
+.btn-view:hover    { color: var(--primary); border-color: var(--primary); background: var(--primary-light); }
+.btn-delete:hover  { color: var(--danger);  border-color: var(--danger);  background: #fee2e2; }
+
+
+.empty-state {
+  text-align: center;
+  padding: 4rem 2rem;
+  color: var(--text-muted);
+  display: none;  /* Hidden by default; shown via JS */
+}
+
+.empty-icon {
+  font-size: 4rem;
+  opacity: 0.3;
+  display: block;
+  margin-bottom: 1rem;
+}
+
+.empty-state h4 {
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+
+.modal-content {
+  border-radius: var(--radius);
+  border: none;
+  box-shadow: var(--shadow-lg);
+}
+
+.modal-header {
+  border-bottom: 1px solid var(--border);
+}
+
+/* Detail rows inside the task detail modal */
+.detail-row {
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-start;
+  padding: 0.6rem 0;
+  border-bottom: 1px solid #f3f4f6;
+}
+
+.detail-row:last-child {
+  border-bottom: none;
+}
+
+.detail-label {
+  font-weight: 600;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  min-width: 90px;
+  flex-shrink: 0;
+}
+
+.detail-value {
+  font-size: 0.9rem;
+  color: var(--text-main);
+  word-break: break-word;
+}
+
+
+#appToast {
+  min-width: 220px;
+  border-radius: var(--radius-sm);
+  font-weight: 500;
+}
+
+#appToast.toast-success { background: var(--success); color: white; }
+#appToast.toast-error   { background: var(--danger);  color: white; }
+#appToast.toast-info    { background: var(--primary); color: white; }
+
+
+/* Tablets and smaller */
+@media (max-width: 992px) {
+  /* Un-stick the form card on medium screens */
+  .form-card {
+    position: static;
+  }
+}
+
+/* Mobile phones */
+@media (max-width: 576px) {
+  .brand-name { font-size: 1.2rem; }
+
+  .stat-card { padding: 1rem 0.75rem; }
+  .stat-value { font-size: 1.6rem; }
+
+  .task-card { flex-wrap: wrap; }
+  .task-actions { flex-direction: row; }
+
+  .filter-bar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .filter-select { flex: 1 1 100%; }
+}
+
+
+
+
+.stat-pulse {
+  animation: pulse 1.5s ease infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50%       { transform: scale(1.08); }
+}
